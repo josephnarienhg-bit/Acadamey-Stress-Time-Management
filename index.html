@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academy Stress & Time Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-logo">
+            <i class="fas fa-leaf"></i>
+            <span>Academy Calm</span>
+        </div>
+        <div class="nav-links">
+            <a href="#home" class="nav-item active" data-section="home"><i class="fas fa-home"></i>
+                <span>Home</span></a>
+            <a href="#planner" class="nav-item" data-section="planner"><i class="fas fa-calendar-alt"></i>
+                <span>Planner</span></a>
+            <a href="#stress" class="nav-item" data-section="stress"><i class="fas fa-smile"></i> <span>Stress
+                    Check</span></a>
+            <a href="#timer" class="nav-item" data-section="timer"><i class="fas fa-stopwatch"></i>
+                <span>Focus</span></a>
+            <a href="#tips" class="nav-item" data-section="tips"><i class="fas fa-lightbulb"></i> <span>Tips</span></a>
+            <a href="#progress" class="nav-item" data-section="progress"><i class="fas fa-chart-line"></i>
+                <span>Progress</span></a>
+            <a href="#profile" class="nav-item" data-section="profile"><i class="fas fa-user"></i>
+                <span>Profile</span></a>
+        </div>
+    </nav>
+
+    <main id="app-container">
+        <!-- Module 1: Homepage -->
+        <section id="home" class="active">
+            <div class="hero">
+                <h1>Welcome, <span id="user-display-name">Student</span></h1>
+                <p class="hero-subtitle">Breathe easy, plan smart, and focus on what matters.</p>
+                <div class="quote-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p id="daily-quote">"The secret of getting ahead is getting started."</p>
+                    <span id="quote-author">- Mark Twain</span>
+                </div>
+                <div class="quick-actions">
+                    <button onclick="navigateTo('planner')" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Study Planner
+                    </button>
+                    <button onclick="navigateTo('stress')" class="btn btn-secondary">
+                        <i class="fas fa-heart"></i> Stress Check-in
+                    </button>
+                    <button onclick="navigateTo('timer')" class="btn btn-accent">
+                        <i class="fas fa-clock"></i> Focus Timer
+                    </button>
+                </div>
+            </div>
+
+            <div class="stats-preview">
+                <div class="stat-card">
+                    <h3 id="stat-tasks-done">0</h3>
+                    <p>Tasks Completed</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="stat-focus-time">0m</h3>
+                    <p>Focus Time Today</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="stat-mood">Normal</h3>
+                    <p>Current Mood</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Module 3: Study Planner -->
+        <section id="planner" class="hidden">
+            <div class="module-header">
+                <h2><i class="fas fa-calendar-alt"></i> Study Planner</h2>
+                <p>Organize your day and stay on track.</p>
+            </div>
+
+            <div class="planner-controls">
+                <input type="text" id="task-input" placeholder="What do you want to study?">
+                <select id="task-priority">
+                    <option value="low">Low Priority</option>
+                    <option value="medium">Medium Priority</option>
+                    <option value="high">High Priority</option>
+                </select>
+                <button onclick="addTask()" class="btn btn-primary">Add Task</button>
+            </div>
+
+            <div id="planner-list" class="task-grid">
+                <!-- Tasks will appear here -->
+            </div>
+        </section>
+
+        <!-- Module 4: Stress Check-in -->
+        <section id="stress" class="hidden">
+            <div class="module-header">
+                <h2><i class="fas fa-smile"></i> Stress Check-in</h2>
+                <p>How are you feeling today?</p>
+            </div>
+            <div id="stress-content" class="stress-container">
+                <!-- Step 1: Mood selection -->
+                <div class="mood-selection">
+                    <h3>Select your mood:</h3>
+                    <div class="mood-options">
+                        <button onclick="selectMood('Happy', '😊')" class="mood-btn"><span
+                                class="emoji">😊</span><br>Happy</button>
+                        <button onclick="selectMood('Neutral', '😐')" class="mood-btn"><span
+                                class="emoji">😐</span><br>Neutral</button>
+                        <button onclick="selectMood('Stressed', '😫')" class="mood-btn"><span
+                                class="emoji">😫</span><br>Stressed</button>
+                        <button onclick="selectMood('Overwhelmed', '🤯')" class="mood-btn"><span
+                                class="emoji">🤯</span><br>Overwhelmed</button>
+                        <button onclick="selectMood('Sad', '😢')" class="mood-btn"><span
+                                class="emoji">😢</span><br>Sad</button>
+                    </div>
+                </div>
+                <!-- Step 2: Assessment (Dynamic) -->
+            </div>
+        </section>
+
+        <!-- Module 5: Focus Timer -->
+        <section id="timer" class="hidden">
+            <div class="module-header">
+                <h2><i class="fas fa-stopwatch"></i> Focus Timer</h2>
+                <p>Pomodoro technique: 25 mins focus, 5 mins break.</p>
+            </div>
+            <div class="timer-container">
+                <div class="timer-display">
+                    <svg class="progress-ring" width="300" height="300">
+                        <circle class="progress-ring__circle" stroke="#42A5F5" stroke-width="8" fill="transparent"
+                            r="140" cx="150" cy="150" />
+                    </svg>
+                    <div id="time-left">25:00</div>
+                </div>
+                <div class="timer-status" id="timer-status">Ready to Focus?</div>
+                <div class="timer-controls">
+                    <button id="timer-toggle" class="btn btn-primary" onclick="toggleTimer()">Start</button>
+                    <button class="btn btn-secondary" onclick="resetTimer()">Reset</button>
+                </div>
+                <div class="timer-stats">
+                    Sessions today: <span id="session-count">0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Module 6: Tips -->
+        <section id="tips" class="hidden">
+            <div class="module-header">
+                <h2><i class="fas fa-lightbulb"></i> Academic Balance Tips</h2>
+                <p>Quick guides for a healthier student life.</p>
+            </div>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <i class="fas fa-brain"></i>
+                    <h3>Stress Management</h3>
+                    <p>Try deep breathing exercises or a 5-minute walk when overwhelmed.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-hourglass-half"></i>
+                    <h3>Time Management</h3>
+                    <p>Use the Pomodoro technique and prioritize high-impact tasks first.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-book-open"></i>
+                    <h3>Study Hacks</h3>
+                    <p>Active recall and spaced repetition are your best friends.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Exam Prep</h3>
+                    <p>Start early, take breaks, and explain concepts to others to test knowledge.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Module 2: User Profile -->
+        <section id="profile" class="hidden">
+            <div class="module-header">
+                <h2><i class="fas fa-user"></i> My Profile</h2>
+                <p>Personalize your experience.</p>
+            </div>
+            <div class="profile-card">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="profile-name" placeholder="Your Name">
+                </div>
+                <div class="form-group">
+                    <label>Class/Course</label>
+                    <input type="text" id="profile-class" placeholder="Grade 10, Computer Science, etc.">
+                </div>
+                <div class="form-group">
+                    <label>Daily Study Goal (Hours)</label>
+                    <input type="number" id="profile-goal" min="1" max="24" value="4">
+                </div>
+                <button onclick="saveProfile()" class="btn btn-primary"
+                    style="width: 100%; justify-content: center;">Save Profile</button>
+            </div>
+        </section>
+
+        <!-- Module 7: Progress Tracking -->
+        <section id="progress" class="hidden">
+            <div class="module-header">
+                <h2><i class="fas fa-chart-line"></i> Your Progress</h2>
+                <p>Track your growth and celebrate small wins.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Tasks</h3>
+                    <div class="progress-bar-container">
+                        <div id="task-progress-bar" class="progress-bar" style="width: 0%"></div>
+                    </div>
+                    <p id="task-stat-text">0/0 Tasks Completed</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Focus</h3>
+                    <div class="circular-progress-container">
+                        <div id="focus-progress-text">0%</div>
+                    </div>
+                    <p id="focus-stat-text">0 / 4 Hours Goal</p>
+                </div>
+            </div>
+
+            <div class="performance-summary">
+                <h3>Weekly Performance</h3>
+                <div class="summary-list" id="performance-summary-list">
+                    <p>Start your first session to see insights here!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="mobile-nav">
+        <a href="#home" class="mobile-item active" data-section="home"><i class="fas fa-home"></i></a>
+        <a href="#planner" class="mobile-item" data-section="planner"><i class="fas fa-calendar-alt"></i></a>
+        <a href="#timer" class="mobile-item" data-section="timer"><i class="fas fa-stopwatch"></i></a>
+        <a href="#stress" class="mobile-item" data-section="stress"><i class="fas fa-smile"></i></a>
+        <a href="#progress" class="mobile-item" data-section="progress"><i class="fas fa-chart-line"></i></a>
+        <a href="#profile" class="mobile-item" data-section="profile"><i class="fas fa-user"></i></a>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
